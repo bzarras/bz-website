@@ -1,4 +1,4 @@
-import { Content } from './Content';
+import type { Content } from './Content';
 
 const body =
 `[LinkedIn](https://www.linkedin.com/in/benzarras/)

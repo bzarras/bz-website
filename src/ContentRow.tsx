@@ -1,5 +1,5 @@
 import ReactMarkdown from 'react-markdown';
-import { Content } from './content/Content';
+import type { Content } from './content/Content';
 
 export function ContentRow(props: Content) {
   return (

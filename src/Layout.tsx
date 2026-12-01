@@ -1,9 +1,14 @@
 import { ContentRow } from './ContentRow';
+import type { Content } from './content/Content';
 
-export function Layout(props: any) {
+interface LayoutProps {
+  contents: Content[];
+}
+
+export function Layout({ contents }: LayoutProps) {
   return (
     <div className='font-sans'>
-      {props.contents.map((content: any) => <ContentRow key={content.title} title={content.title} body={content.body} />)}
+      {contents.map((content) => <ContentRow key={content.title} title={content.title} body={content.body} />)}
     </div>
   )
 }
