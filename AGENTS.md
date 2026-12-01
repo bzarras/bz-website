@@ -27,6 +27,6 @@ The site is data-driven. Page content lives in TypeScript modules, not in JSX:
 
 To edit site copy, change the Markdown in `src/content/`. To add a section, create a new content module and add it to `contentData.ts`.
 
-Styling: Tailwind v4 is wired in through `@tailwindcss/vite`; there is no `tailwind.config.js` or PostCSS config. `src/index.css` starts with `@import "tailwindcss"`, and any theme customization belongs there in an `@theme` block. Tailwind utility classes go in components. Global element styles for the Markdown output (`h2`, `ul`, `a`) are set with `@apply` in the `@layer base` block of `src/index.css`, because `react-markdown` emits plain elements without classes.
+Styling: Tailwind v4 is wired in through `@tailwindcss/vite`; there is no `tailwind.config.js` or PostCSS config. `src/index.css` starts with `@import "tailwindcss" source(".")`, which limits class scanning to `src/` (otherwise v4 scans every file in the repo, docs included), and any theme customization belongs there in an `@theme` block. Tailwind utility classes go in components. Global element styles for the Markdown output (`h2`, `ul`, `a`) are set with `@apply` in the `@layer base` block of `src/index.css`, because `react-markdown` emits plain elements without classes.
 
 `index.html` (at the project root, as Vite requires) contains the page `<title>`, the Google Analytics (gtag) snippet, and the `<script type="module">` entry pointing at `src/index.tsx`. Static files in `public/` are copied to the build output as-is.
