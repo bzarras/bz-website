@@ -31,12 +31,9 @@ To add a section, add a new file with the next `order` number.
 
 ## Deployment
 
-The site deploys to Vercel. Build settings live in `vercel.json` (Astro framework preset, `npm run build`, output `dist/`), and the Node version comes from `engines` in `package.json`.
+The site is hosted on Vercel, connected to this GitHub repo. Pushes to `main` deploy to production, and pull requests get preview deployments.
 
-To set it up:
-1. In Vercel, import the `bzarras/bz-website` GitHub repo. Pushes to `main` deploy to production, and pull requests get preview deployments.
-2. If you're using a custom domain, add it under the project's Settings → Domains and update the DNS records at your registrar as Vercel instructs.
-3. Once Vercel is serving the domain, delete the old AWS Amplify app so it stops building on every push.
+Build settings live in `vercel.json` (Astro framework preset, `npm run build`, output `dist/`), and the Node version comes from `engines` in `package.json`. The custom domain is configured under the Vercel project's Settings → Domains, with its DNS records managed at Porkbun.
 
 ## Ben's notes
 
