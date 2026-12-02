@@ -30,3 +30,7 @@ Markdown is rendered by Sätteri, Astro's default processor, configured in `astr
 Styling: Tailwind v4 is wired in through `@tailwindcss/vite` in `astro.config.mjs`; there is no `tailwind.config.js` or PostCSS config. `src/styles/global.css` starts with `@import "tailwindcss" source("..")`, which limits class scanning to `src/` (otherwise v4 scans every file in the repo, docs included). Theme customization belongs there in an `@theme` block. Utility classes go in components. Global element styles for the rendered Markdown (`h3`, `ul`, `a`) are set with `@apply` in the `@layer base` block of that file, because Markdown output has no classes.
 
 Static files in `public/` (favicon, icons, `manifest.json`, `robots.txt`) are copied to the build output as-is.
+
+## Code conventions
+
+- Prefer descriptive names over comments. Don't add comments that restate what the code already says; save them for the non-obvious *why*.
