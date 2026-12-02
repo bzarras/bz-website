@@ -4,7 +4,7 @@ Ben Zarras's personal website, built with [Astro](https://astro.build/) and Tail
 
 ## Requirements
 
-Node 24 (see `.nvmrc`; run `nvm use`).
+Node 26 (see `.nvmrc`; run `nvm use`).
 
 ## Scripts
 
