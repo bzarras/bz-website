@@ -4,29 +4,29 @@ This file provides guidance to AI coding agents working with code in this reposi
 
 ## Overview
 
-Ben Zarras's personal website: a single-page React 19 + TypeScript app built with Vite and styled with Tailwind CSS v4. It is deployed on Vercel (settings in `vercel.json`; Node version from `engines` in `package.json` and `.nvmrc`).
+Ben Zarras's personal website: an [Astro](https://astro.build/) 7 static site styled with Tailwind CSS v4. Pages are rendered to HTML at build time (`output: 'static'`), and no client-side JavaScript is shipped apart from the Google Analytics tag. It is deployed on Vercel (settings in `vercel.json`; Node version from `engines` in `package.json` and `.nvmrc`). A blog is planned, so new content should follow the content-collection pattern below.
 
 ## Commands
 
-- `npm run dev` (alias `npm start`): Vite dev server at http://localhost:3000
-- `npm run build`: type-check (`tsc -b`) and production build to `dist/`
+- `npm run dev`: Astro dev server at http://localhost:4321
+- `npm run build`: type-check (`astro check`) and build to `dist/`
 - `npm run preview`: serve the production build locally
-- `npm test`: Vitest in watch mode. For a single run: `npx vitest run`. To run one file: `npx vitest run src/App.test.tsx`.
-- `npm run lint`: ESLint (flat config in `eslint.config.js`)
+- `npm test`: Vitest in watch mode. For a single run: `npx vitest run`.
+- `npm run lint`: ESLint (flat config in `eslint.config.js`, with `eslint-plugin-astro`)
 
-Tests run in jsdom with Testing Library; `src/test/setup.ts` registers the jest-dom matchers, and Vitest globals (`test`, `expect`) are enabled.
+Tests live in `tests/`. `tests/build.ts` is a Vitest global setup that runs a real Astro build into `node_modules/.cache/test-dist/`, and the tests assert on that generated HTML. That way they check exactly what gets deployed, without depending on Astro's experimental Container API.
 
 ## Architecture
 
-The site is data-driven. Page content lives in TypeScript modules, not in JSX:
+- `src/content.config.ts` defines the `sections` content collection: Markdown files in `src/content/sections/`, with frontmatter `{ title: string, order: number }` checked by a Zod schema.
+- `src/pages/index.astro` loads the collection, sorts it by `order`, and renders each entry inside a `Section`.
+- `src/components/Section.astro` is one row: the title (an `<h2>`) in a left column and the rendered Markdown beside it. The columns stack below the `md` breakpoint (768px) and sit side by side at `md` and up, with a fixed 256px title column, a 768px max-width body, and an emerald divider (top border when stacked, right border side by side).
+- `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata, favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it) and the global stylesheet. New pages should use it.
 
-- `src/content/*.ts`: each file exports a `Content` object (`{ title, body }`, defined in `src/content/Content.ts`). `body` is a **Markdown** template string.
-- `src/contentData.ts`: an ordered array of those content objects. The order of this array is the order of sections on the page.
-- `src/Layout.tsx` maps over the array and renders one `ContentRow` per section.
-- `src/ContentRow.tsx` renders the title in a left column and the body through `react-markdown`. The two columns stack on mobile and sit side by side at `md:` and up.
+To edit site copy, change the Markdown in `src/content/sections/`. Subheadings inside a section use `###` (an `<h3>`, rendered italic), because the section title is the `<h2>`.
 
-To edit site copy, change the Markdown in `src/content/`. To add a section, create a new content module and add it to `contentData.ts`.
+Markdown is rendered by Sätteri, Astro's default processor, configured in `astro.config.mjs` with smart punctuation turned off, so quotes and apostrophes stay exactly as written.
 
-Styling: Tailwind v4 is wired in through `@tailwindcss/vite`; there is no `tailwind.config.js` or PostCSS config. `src/index.css` starts with `@import "tailwindcss" source(".")`, which limits class scanning to `src/` (otherwise v4 scans every file in the repo, docs included), and any theme customization belongs there in an `@theme` block. Tailwind utility classes go in components. Global element styles for the Markdown output (`h2`, `ul`, `a`) are set with `@apply` in the `@layer base` block of `src/index.css`, because `react-markdown` emits plain elements without classes.
+Styling: Tailwind v4 is wired in through `@tailwindcss/vite` in `astro.config.mjs`; there is no `tailwind.config.js` or PostCSS config. `src/styles/global.css` starts with `@import "tailwindcss" source("..")`, which limits class scanning to `src/` (otherwise v4 scans every file in the repo, docs included). Theme customization belongs there in an `@theme` block. Utility classes go in components. Global element styles for the rendered Markdown (`h3`, `ul`, `a`) are set with `@apply` in the `@layer base` block of that file, because Markdown output has no classes.
 
-`index.html` (at the project root, as Vite requires) contains the page `<title>`, the Google Analytics (gtag) snippet, and the `<script type="module">` entry pointing at `src/index.tsx`. Static files in `public/` are copied to the build output as-is.
+Static files in `public/` (favicon, icons, `manifest.json`, `robots.txt`) are copied to the build output as-is.

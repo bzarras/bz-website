@@ -1,9 +1,9 @@
-import type { Content } from './Content';
+---
+title: About
+order: 1
+---
 
-const title = 'About';
-
-const body =
-`Hey! I'm Ben Zarras, a Brooklyn-based software engineer and entrepreneur with over a decade of experience
+Hey! I'm Ben Zarras, a Brooklyn-based software engineer and entrepreneur with over a decade of experience
 in startups and large tech companies. I am currently a Senior Software Engineer at [ModernFi](https://modernfi.com).
 
 Previously I was Co-Founder & CTO of [Connectome](https://connectome.care) (now called *Nawa*), an
@@ -17,6 +17,3 @@ I enjoy building and scaling products that have a positive real-world impact.
 
 I have an M.S. in Computer Science from Georgia Tech and a B.S. in Mechanical Engineering
 from the University of Rochester.
-`;
-
-export const aboutContent: Content = { title, body };

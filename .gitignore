@@ -1,17 +1,21 @@
 # dependencies
 /node_modules
 
+# build output
+/dist
+
+# Astro generated types
+.astro/
+
 # testing
 /coverage
-
-# production
-/dist
 
 # Vercel
 .vercel
 
 # misc
 .DS_Store
+.env
 .env*.local
 *.tsbuildinfo
 

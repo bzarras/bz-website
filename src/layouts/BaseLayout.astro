@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ben Zarras',
+  description = 'Hey there, this is the personal site of Ben Zarras',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content={description} />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>{title}</title>
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DZ66RVKZ9P"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      /* gtag depends on the real `arguments` object, so keep Google's snippet as-is. */
+      /* eslint-disable-next-line prefer-rest-params */
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DZ66RVKZ9P');
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
