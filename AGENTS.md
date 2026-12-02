@@ -18,7 +18,7 @@ Tests live in `tests/`. `tests/build.ts` is a Vitest global setup that runs a re
 
 ## Architecture
 
-- `src/content.config.ts` defines the `sections` content collection: Markdown files in `src/content/sections/`, with frontmatter `{ title: string, order: number }` checked by a Zod schema.
+- `src/content.config.ts` defines the `homePageSections` content collection: Markdown files in `src/content/sections/`, with frontmatter `{ title: string, order: number }` checked by a Zod schema.
 - `src/pages/index.astro` loads the collection, sorts it by `order`, and renders each entry inside a `Section`.
 - `src/components/Section.astro` is one row: the title (an `<h2>`) in a left column and the rendered Markdown beside it. The columns stack below the `md` breakpoint (768px) and sit side by side at `md` and up, with a fixed 256px title column, a 768px max-width body, and an emerald divider (top border when stacked, right border side by side).
 - `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata, favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it) and the global stylesheet. New pages should use it.
