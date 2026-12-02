@@ -1,17 +1,16 @@
-import { Content } from './Content';
+---
+title: Projects
+order: 2
+---
 
-const title = 'Projects';
-
-const body =
-`
-## SeatGeek
+### SeatGeek
 Fraud Prevention: I helped SeatGeek modernize their fraud prevention system, saving upwards of $50M annually in fraud losses.
 
 [SeatGeek IQ](https://www.sportsbusinessjournal.com/Native/SeatGeek/2024/September/): I led the integration between SeatGeek's existing AI pricing
 system and its enterprise box office product, enabling real-time seat-level price updates for box office inventory. SeatGeek rolled this out to
 enterprise clients as SeatGeek IQ.
 
-## Capital One
+### Capital One
 [Automatic Savings](https://www.capitalone.com/bank/savings-accounts/online-performance-savings-account/): I led the backend engineering for Capital One's Automatic
 Savings experience, which allows customers to seamlessly set up savings plans that run in the background.
 
@@ -22,13 +21,10 @@ significantly expanding access to traditional banking features for out-of-footpr
 [Teen Checking](https://www.capitalone.com/bank/checking-accounts/teen-checking-account/): I was an early contributor to the backend of Capital One's new Teen Checking
 mobile experience, which has received awards and accolades from the industry.
 
-## SALT
+### SALT
 I was one of a two-person engineering team for the SALT iOS app, a 5-star mobile app for bookmarking
 and sharing your favorite restaurants and bars. SALT is no longer around, but it had a
 devoted community of foodies and restaurant-goers.
 
-## ClearFactr
+### ClearFactr
 I was an early engineer for the ClearFactr financial modeling platform, now part of Goldman Sachs.
-`;
-
-export const projectContent: Content = { title, body };

@@ -1,0 +1,18 @@
+---
+// One row of the home page: the title in a left column and the Markdown body beside it.
+// The columns stack below the `md` breakpoint (768px) and sit side by side at `md` and up.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="md:flex md:flex-row">
+  <h2 class="border-t border-emerald-700 md:border-t-0 md:border-r flex-none min-w-[256px] px-4 py-4">
+    {title}
+  </h2>
+  <div class="grow max-w-3xl px-4 py-4 space-y-2">
+    <slot />
+  </div>
+</section>

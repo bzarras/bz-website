@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+
+const sections = (await getCollection('homePageSections')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(
+  sections.map(async (section) => ({ section, ...(await render(section)) })),
+);
+---
+
+<BaseLayout>
+  <main class="font-sans">
+    {
+      rendered.map(({ section, Content }) => (
+        <Section title={section.data.title}>
+          <Content />
+        </Section>
+      ))
+    }
+  </main>
+</BaseLayout>
