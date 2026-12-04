@@ -1,6 +1,7 @@
 {
   "short_name": "Ben Zarras",
   "name": "Ben Zarras",
+  "description": "Personal website of Ben Zarras, a Brooklyn-based software engineer and entrepreneur.",
   "icons": [
     {
       "src": "favicon.ico",
