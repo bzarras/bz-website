@@ -1,0 +1,18 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import { person } from '../site';
+
+type Props = ComponentProps<typeof BaseLayout>;
+---
+
+<BaseLayout {...Astro.props}>
+  <div class="mx-auto max-w-2xl px-4 py-8 font-sans">
+    <header class="mb-10">
+      <a href="/">{person.name}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

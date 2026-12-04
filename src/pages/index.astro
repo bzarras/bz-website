@@ -1,9 +1,14 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RecentPosts from '../components/RecentPosts.astro';
 import Section from '../components/Section.astro';
+import { getVisiblePosts } from '../lib/blog';
 
-const sections = (await getCollection('homePageSections')).sort((a, b) => a.data.order - b.data.order);
+const recentPosts = (await getVisiblePosts()).slice(0, 5);
+const sections = (await getCollection('homePageSections'))
+  .filter((section) => !section.data.showRecentPosts || recentPosts.length > 0)
+  .sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(
   sections.map(async (section) => ({ section, ...(await render(section)) })),
 );
@@ -16,6 +21,7 @@ const rendered = await Promise.all(
       rendered.map(({ section, Content }) => (
         <Section title={section.data.title}>
           <Content />
+          {section.data.showRecentPosts && <RecentPosts posts={recentPosts} />}
         </Section>
       ))
     }

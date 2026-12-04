@@ -1,0 +1,23 @@
+---
+import { formatPostDate, postPath, type BlogPost } from '../lib/blog';
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="space-y-2">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString()} class="mr-2 text-neutral-500">
+          {formatPostDate(post.data.pubDate)}
+        </time>
+        <a href={postPath(post)}>{post.data.title}</a>
+      </li>
+    ))
+  }
+</ol>
+<p><a href="/blog/">All posts →</a></p>

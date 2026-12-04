@@ -1,5 +1,6 @@
 /* source("..") limits class scanning to src/ (otherwise v4 scans every file in the repo, docs included). */
 @import "tailwindcss" source("..");
+@plugin "@tailwindcss/typography";
 
 body {
   margin: 0;
@@ -10,16 +11,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Rendered Markdown is plain HTML without classes, so style its elements here. */
 @layer base {
-  h3 {
-    @apply italic;
-  }
-
-  ul {
-    @apply list-disc list-inside;
-  }
-
   a {
     @apply text-emerald-700 underline;
   }
