@@ -26,12 +26,12 @@ describe('blog with no posts yet', () => {
 describe('blog with posts', () => {
   const readBuilt = (path: string) => read(withPostsOutDir, path);
 
-  test('the home page lists the five newest posts in a Blog section after Projects', async () => {
+  test('the home page lists the five newest posts in a Blog section right after About', async () => {
     const html = await readBuilt('index.html');
     const sectionTitles = [...html.matchAll(/<section[^>]*><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1].trim());
-    expect(sectionTitles).toEqual(['About', 'Projects', 'Blog', 'Interests', 'Links']);
+    expect(sectionTitles).toEqual(['About', 'Blog', 'Projects', 'Interests', 'Links']);
 
-    const blogSection = html.slice(html.indexOf('>Blog</h2>'), html.indexOf('>Interests</h2>'));
+    const blogSection = html.slice(html.indexOf('>Blog</h2>'), html.indexOf('>Projects</h2>'));
     const linkedTitles = [...blogSection.matchAll(/<a href="\/blog\/post-\d+\/">([^<]+)<\/a>/g)].map((m) => m[1]);
     expect(linkedTitles).toEqual(['Post 22', 'Post 21', 'Post 20', 'Post 19', 'Post 18']);
     expect(blogSection).toContain('<a href="/blog/">All posts →</a>');
@@ -104,9 +104,13 @@ describe('blog with posts', () => {
     );
   });
 
-  test('blog pages link back to the home page by its domain', async () => {
-    for (const path of ['blog/index.html', 'blog/post-22/index.html']) {
+  test('blog pages start with a benzarras.com / blog breadcrumb', async () => {
+    for (const path of ['blog/index.html', 'blog/2/index.html', 'blog/post-22/index.html']) {
       expect(await readBuilt(path)).toMatch(/<a href="\/"[^>]*>benzarras\.com<\/a>/);
+    }
+    expect(await readBuilt('blog/index.html')).toContain('<span aria-current="page">blog</span>');
+    for (const path of ['blog/2/index.html', 'blog/post-22/index.html']) {
+      expect(await readBuilt(path)).toContain('<a href="/blog/">blog</a>');
     }
   });
 

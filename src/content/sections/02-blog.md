@@ -1,5 +1,5 @@
 ---
 title: Blog
-order: 3
+order: 2
 showRecentPosts: true
 ---

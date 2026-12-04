@@ -22,13 +22,14 @@ const pageTitle = page.currentPage === 1 ? 'Blog' : `Blog, page ${page.currentPa
   title={`${pageTitle} | ${person.name}`}
   description={`Posts by ${person.name} on software engineering, startups and more.`}
   ogType="website"
+  isFirstBlogIndexPage={page.currentPage === 1}
 >
-  <h1 class="text-3xl font-bold tracking-tight">{pageTitle}</h1>
-  <ol class="mt-8 space-y-8">
+  <h1 class="sr-only">{pageTitle}</h1>
+  <ol class="space-y-8">
     {
       page.data.map((post) => (
         <li>
-          <h2 class="text-xl font-semibold">
+          <h2 class="text-lg">
             <a href={postPath(post)}>{post.data.title}</a>
           </h2>
           <p class="mt-1 text-sm text-neutral-500">

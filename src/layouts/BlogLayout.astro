@@ -2,15 +2,22 @@
 import type { ComponentProps } from 'astro/types';
 import BaseLayout from './BaseLayout.astro';
 
-type Props = ComponentProps<typeof BaseLayout>;
+type Props = ComponentProps<typeof BaseLayout> & {
+  isFirstBlogIndexPage?: boolean;
+};
 
+const { isFirstBlogIndexPage = false, ...baseLayoutProps } = Astro.props;
 const homeDomain = Astro.site!.hostname.replace(/^www\./, '');
 ---
 
-<BaseLayout {...Astro.props}>
+<BaseLayout {...baseLayoutProps}>
   <div class="mx-auto max-w-2xl px-4 py-8 font-sans">
-    <header class="mb-10">
-      <a href="/" class="text-sm">{homeDomain}</a>
+    <header class="mb-10 text-sm">
+      <nav aria-label="Breadcrumb">
+        <a href="/">{homeDomain}</a>
+        <span class="mx-1 text-neutral-400" aria-hidden="true">/</span>
+        {isFirstBlogIndexPage ? <span aria-current="page">blog</span> : <a href="/blog/">blog</a>}
+      </nav>
     </header>
     <main>
       <slot />
