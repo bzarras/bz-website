@@ -35,16 +35,16 @@ describe('home page', () => {
   });
 
   test('has a canonical URL and social preview tags', () => {
-    expect(html).toContain('<link rel="canonical" href="https://benzarras.com/">');
-    expect(html).toContain('<meta property="og:url" content="https://benzarras.com/">');
-    expect(html).toContain('<meta property="og:image" content="https://benzarras.com/logo512.png">');
+    expect(html).toContain('<link rel="canonical" href="https://www.benzarras.com/">');
+    expect(html).toContain('<meta property="og:url" content="https://www.benzarras.com/">');
+    expect(html).toContain('<meta property="og:image" content="https://www.benzarras.com/logo512.png">');
     expect(html).toContain('<meta name="twitter:card" content="summary">');
   });
 
   test('describes Ben as a schema.org Person', () => {
     const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1];
     const person = JSON.parse(json ?? '{}');
-    expect(person).toMatchObject({ '@type': 'Person', name: 'Ben Zarras', url: 'https://benzarras.com/' });
+    expect(person).toMatchObject({ '@type': 'Person', name: 'Ben Zarras', url: 'https://www.benzarras.com/' });
     expect(person.sameAs).toContain('https://github.com/bzarras');
   });
 
@@ -63,11 +63,11 @@ describe('files for crawlers and agents', () => {
   test('robots.txt allows everything and points to the sitemap', async () => {
     const robots = await read('robots.txt');
     expect(robots).toContain('Allow: /');
-    expect(robots).toContain('Sitemap: https://benzarras.com/sitemap-index.xml');
+    expect(robots).toContain('Sitemap: https://www.benzarras.com/sitemap-index.xml');
   });
 
   test('the sitemap lists the home page', async () => {
-    expect(await read('sitemap-0.xml')).toContain('<loc>https://benzarras.com/</loc>');
+    expect(await read('sitemap-0.xml')).toContain('<loc>https://www.benzarras.com/</loc>');
   });
 
   test('llms.txt has a summary and every section as Markdown', async () => {

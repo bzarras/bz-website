@@ -24,7 +24,7 @@ Tests live in `tests/`. `tests/build.ts` is a Vitest global setup that runs a re
 - `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata (title, description, canonical URL, Open Graph/Twitter tags, schema.org `Person` JSON-LD), favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it) and the global stylesheet. New pages should use it.
 
 - `src/site.ts` holds the facts shared by the metadata, the JSON-LD and `llms.txt` (title, description, job, profile links). Update it when the About section changes.
-- SEO and agent discovery: `site` in `astro.config.mjs` (https://benzarras.com) drives absolute URLs. `@astrojs/sitemap` generates `sitemap-index.xml`; `src/pages/robots.txt.ts` allows all crawlers and links the sitemap; `src/pages/llms.txt.ts` serves the whole home page as Markdown (per llmstxt.org), built from the same content collection. The page has a visually hidden `<h1>`.
+- SEO and agent discovery: `site` in `astro.config.mjs` (https://www.benzarras.com) drives absolute URLs. `@astrojs/sitemap` generates `sitemap-index.xml`; `src/pages/robots.txt.ts` allows all crawlers and links the sitemap; `src/pages/llms.txt.ts` serves the whole home page as Markdown (per llmstxt.org), built from the same content collection. The page has a visually hidden `<h1>`.
 
 To edit site copy, change the Markdown in `src/content/sections/`. Subheadings inside a section use `###` (an `<h3>`, rendered italic), because the section title is the `<h2>`.
 
