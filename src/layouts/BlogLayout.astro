@@ -1,15 +1,16 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import BaseLayout from './BaseLayout.astro';
-import { person } from '../site';
 
 type Props = ComponentProps<typeof BaseLayout>;
+
+const homeDomain = Astro.site!.hostname.replace(/^www\./, '');
 ---
 
 <BaseLayout {...Astro.props}>
   <div class="mx-auto max-w-2xl px-4 py-8 font-sans">
     <header class="mb-10">
-      <a href="/">{person.name}</a>
+      <a href="/" class="text-sm">{homeDomain}</a>
     </header>
     <main>
       <slot />

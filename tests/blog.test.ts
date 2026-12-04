@@ -11,14 +11,14 @@ const exists = (dir: string, path: string) =>
   );
 
 describe('blog with no posts yet', () => {
-  test('has no blog pages and no Writing section on the home page', async () => {
+  test('has no blog pages and no Blog section on the home page', async () => {
     expect(await exists(outDir, 'blog')).toBe(false);
-    expect(await read(outDir, 'index.html')).not.toContain('>Writing</h2>');
+    expect(await read(outDir, 'index.html')).not.toContain('>Blog</h2>');
   });
 
   test('still serves a valid, empty RSS feed', async () => {
     const rss = await read(outDir, 'rss.xml');
-    expect(rss).toContain('<title>Ben Zarras: Writing</title>');
+    expect(rss).toContain('<title>Ben Zarras: Blog</title>');
     expect(rss).not.toContain('<item>');
   });
 });
@@ -26,15 +26,15 @@ describe('blog with no posts yet', () => {
 describe('blog with posts', () => {
   const readBuilt = (path: string) => read(withPostsOutDir, path);
 
-  test('the home page lists the five newest posts in a Writing section after Projects', async () => {
+  test('the home page lists the five newest posts in a Blog section after Projects', async () => {
     const html = await readBuilt('index.html');
     const sectionTitles = [...html.matchAll(/<section[^>]*><h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1].trim());
-    expect(sectionTitles).toEqual(['About', 'Projects', 'Writing', 'Interests', 'Links']);
+    expect(sectionTitles).toEqual(['About', 'Projects', 'Blog', 'Interests', 'Links']);
 
-    const writingSection = html.slice(html.indexOf('>Writing</h2>'), html.indexOf('>Interests</h2>'));
-    const linkedTitles = [...writingSection.matchAll(/<a href="\/blog\/post-\d+\/">([^<]+)<\/a>/g)].map((m) => m[1]);
+    const blogSection = html.slice(html.indexOf('>Blog</h2>'), html.indexOf('>Interests</h2>'));
+    const linkedTitles = [...blogSection.matchAll(/<a href="\/blog\/post-\d+\/">([^<]+)<\/a>/g)].map((m) => m[1]);
     expect(linkedTitles).toEqual(['Post 22', 'Post 21', 'Post 20', 'Post 19', 'Post 18']);
-    expect(writingSection).toContain('<a href="/blog/">All posts →</a>');
+    expect(blogSection).toContain('<a href="/blog/">All posts →</a>');
   });
 
   test('the blog index lists posts newest first, 20 per page', async () => {
@@ -100,8 +100,14 @@ describe('blog with posts', () => {
 
     const llms = await readBuilt('llms.txt');
     expect(llms).toContain(
-      '## Writing\n\n- [Post 22](https://www.benzarras.com/blog/post-22/) (Jan 22, 2026): Description of post 22.',
+      '## Blog\n\n- [Post 22](https://www.benzarras.com/blog/post-22/) (Jan 22, 2026): Description of post 22.',
     );
+  });
+
+  test('blog pages link back to the home page by its domain', async () => {
+    for (const path of ['blog/index.html', 'blog/post-22/index.html']) {
+      expect(await readBuilt(path)).toMatch(/<a href="\/"[^>]*>benzarras\.com<\/a>/);
+    }
   });
 
   test('every page links to the RSS feed', async () => {

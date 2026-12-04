@@ -26,7 +26,7 @@ The setup forces `NODE_ENV=production`: Vitest sets it to `test`, which would ma
 - `src/content.config.ts` defines two content collections, both checked by Zod schemas:
   - `homePageSections`: Markdown files in `src/content/sections/`, with frontmatter `{ title, order, showRecentPosts? }`.
   - `blogPosts`: Markdown files in `src/content/blog/` (or `BLOG_POSTS_DIR`, used only by tests), with frontmatter `{ title, description, pubDate, updatedDate?, draft? }`. The file name is the post's URL slug.
-- `src/pages/index.astro` loads the sections, sorts them by `order`, and renders each inside a `Section`. The section with `showRecentPosts: true` (`03-writing.md`, titled "Writing") also lists the five newest posts through `src/components/RecentPosts.astro`, and is left out entirely while there are no posts.
+- `src/pages/index.astro` loads the sections, sorts them by `order`, and renders each inside a `Section`. The section with `showRecentPosts: true` (`03-blog.md`, titled "Blog") also lists the five newest posts through `src/components/RecentPosts.astro`, and is left out entirely while there are no posts.
 - `src/components/Section.astro` is one row: the title (an `<h2>`) in a left column and the rendered Markdown beside it. The columns stack below the `md` breakpoint (768px) and sit side by side at `md` and up, with a fixed 256px title column, a 768px max-width body, and an emerald divider (top border when stacked, right border side by side).
 - `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata (title, description, canonical URL, Open Graph/Twitter tags, schema.org `Person` JSON-LD), favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it) and the global stylesheet. New pages should use it.
 
@@ -37,7 +37,7 @@ The setup forces `NODE_ENV=production`: Vitest sets it to `test`, which would ma
   - `src/pages/blog/[slug].astro` is a post page. It sets `og:type` to `article`, `article:*` meta and `BlogPosting` JSON-LD through `BaseLayout`'s `ogType`, `article` and `structuredData` props. Its body uses the Tailwind Typography `prose` classes, with the plugin's added backticks around inline code and quotes around blockquotes turned off.
   - `src/pages/rss.xml.ts` is the RSS feed (`@astrojs/rss`). `BaseLayout` links it from every page.
 - `src/site.ts` holds the facts shared by the metadata, the JSON-LD and `llms.txt` (title, description, job, profile links). Update it when the About section changes.
-- SEO and agent discovery: `site` in `astro.config.mjs` (https://www.benzarras.com) drives absolute URLs. `@astrojs/sitemap` generates `sitemap-index.xml`; `src/pages/robots.txt.ts` allows all crawlers and links the sitemap; `src/pages/llms.txt.ts` serves the whole home page as Markdown (per llmstxt.org), built from the same content collection, with the Writing section as a list of post links. The page has a visually hidden `<h1>`.
+- SEO and agent discovery: `site` in `astro.config.mjs` (https://www.benzarras.com) drives absolute URLs. `@astrojs/sitemap` generates `sitemap-index.xml`; `src/pages/robots.txt.ts` allows all crawlers and links the sitemap; `src/pages/llms.txt.ts` serves the whole home page as Markdown (per llmstxt.org), built from the same content collection, with the Blog section as a list of post links. The page has a visually hidden `<h1>`.
 
 To edit site copy, change the Markdown in `src/content/sections/`. Subheadings inside a section use `###` (an `<h3>`, rendered italic), because the section title is the `<h2>`.
 

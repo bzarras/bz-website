@@ -6,7 +6,7 @@ import { person } from '../site';
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getVisiblePosts();
   return rss({
-    title: `${person.name}: Writing`,
+    title: `${person.name}: Blog`,
     description: `Posts by ${person.name} on software engineering, startups and more.`,
     site: site!,
     items: posts.map((post) => ({

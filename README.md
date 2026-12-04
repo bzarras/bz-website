@@ -47,7 +47,7 @@ Write the post here in Markdown: `##` headings, lists, links, images, code block
 
 - **Previewing:** run `npm run dev` and open http://localhost:4321/blog/.
 - **Drafts:** add `draft: true` to keep a post out of the live site. Drafts still show up in `npm run dev`, marked "Draft: not published", so you can preview them. Remove the line (or set it to `false`) to publish.
-- **Where posts appear:** the post list at `/blog/`, the "Writing" section on the home page (the five newest posts), the RSS feed at `/rss.xml`, the sitemap, and `llms.txt`. The Writing section and the `/blog/` page only exist once at least one post is published.
+- **Where posts appear:** the post list at `/blog/`, the "Blog" section on the home page (the five newest posts), the RSS feed at `/rss.xml`, the sitemap, and `llms.txt`. The Blog section and the `/blog/` page only exist once at least one post is published.
 
 ## Deployment
 
