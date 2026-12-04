@@ -15,6 +15,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "astro": "^7.4.14"
   },
   "devDependencies": {
@@ -22,6 +23,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.7",
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
@@ -31,5 +33,10 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
   }
 }

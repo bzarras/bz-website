@@ -1,0 +1,52 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { formatPostDate, getVisiblePosts, postPath, type BlogPost } from '../../lib/blog';
+import { person } from '../../site';
+
+// With no posts there is no blog index page at all, rather than an empty one.
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getVisiblePosts();
+  return posts.length > 0 ? paginate(posts, { pageSize: 20 }) : [];
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<BlogPost>;
+}
+
+const { page } = Astro.props;
+const pageTitle = page.currentPage === 1 ? 'Blog' : `Blog, page ${page.currentPage}`;
+---
+
+<BlogLayout
+  title={`${pageTitle} | ${person.name}`}
+  description={`Posts by ${person.name} on software engineering, startups and more.`}
+  ogType="website"
+  isFirstBlogIndexPage={page.currentPage === 1}
+>
+  <h1 class="sr-only">{pageTitle}</h1>
+  <ol class="space-y-8">
+    {
+      page.data.map((post) => (
+        <li>
+          <h2 class="text-lg">
+            <a href={postPath(post)}>{post.data.title}</a>
+          </h2>
+          <p class="mt-1 text-sm text-neutral-500">
+            <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
+            {post.data.draft && <span class="ml-2 font-semibold uppercase text-amber-700">Draft</span>}
+          </p>
+          <p class="mt-2 text-neutral-700">{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    (page.url.prev || page.url.next) && (
+      <nav class="mt-12 flex justify-between border-t border-emerald-700 pt-4">
+        {page.url.prev ? <a href={page.url.prev}>← Newer posts</a> : <span />}
+        {page.url.next && <a href={page.url.next}>Older posts →</a>}
+      </nav>
+    )
+  }
+</BlogLayout>

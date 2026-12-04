@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { formatPostDate, getVisiblePosts, type BlogPost } from '../../lib/blog';
+import { person } from '../../site';
+
+export const getStaticPaths = (async () => {
+  const posts = await getVisiblePosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, draft } = post.data;
+const { Content } = await render(post);
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const blogPostingStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  ...(updatedDate && { dateModified: updatedDate.toISOString() }),
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Person', name: person.name, url: Astro.site?.href },
+};
+---
+
+<BlogLayout
+  title={`${title} | ${person.name}`}
+  description={description}
+  ogType="article"
+  article={{ publishedTime: pubDate, modifiedTime: updatedDate }}
+  structuredData={blogPostingStructuredData}
+>
+  <article>
+    <header class="mb-8">
+      {draft && <p class="mb-2 text-sm font-semibold uppercase text-amber-700">Draft: not published</p>}
+      <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
+      <p class="mt-2 text-neutral-500">
+        <time datetime={pubDate.toISOString()}>{formatPostDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <>
+              {' · Updated '}
+              <time datetime={updatedDate.toISOString()}>{formatPostDate(updatedDate)}</time>
+            </>
+          )
+        }
+      </p>
+    </header>
+    <div
+      class="prose prose-neutral max-w-none prose-a:font-normal prose-a:text-emerald-700 prose-code:rounded prose-code:bg-neutral-100 prose-code:px-1 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:[&_code]:bg-transparent prose-pre:[&_code]:p-0 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none"
+    >
+      <Content />
+    </div>
+  </article>
+  <footer class="mt-12 border-t border-emerald-700 pt-4">
+    <a href="/blog/">← All posts</a>
+  </footer>
+</BlogLayout>

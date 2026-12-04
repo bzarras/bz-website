@@ -12,7 +12,7 @@ const { title } = Astro.props;
   <h2 class="border-t border-emerald-700 md:border-t-0 md:border-r flex-none min-w-[256px] px-4 py-4">
     {title}
   </h2>
-  <div class="grow max-w-3xl px-4 py-4 space-y-2">
+  <div class="grow max-w-3xl px-4 py-4 space-y-2 [&_h3]:italic [&_ul]:list-disc [&_ul]:list-inside">
     <slot />
   </div>
 </section>

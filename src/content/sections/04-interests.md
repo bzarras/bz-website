@@ -1,6 +1,6 @@
 ---
 title: Interests
-order: 3
+order: 4
 ---
 
 Outside of engineering and technology, I enjoy making music, running, and experiencing
