@@ -1,28 +1,63 @@
 ---
 import '../styles/global.css';
+import { person, siteDescription, siteTitle } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Ben Zarras',
-  description = 'Hey there, this is the personal site of Ben Zarras',
-} = Astro.props;
+const { title = siteTitle, description = siteDescription } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL('/logo512.png', Astro.site);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: Astro.site?.href,
+  image: imageUrl.href,
+  description: siteDescription,
+  jobTitle: person.jobTitle,
+  worksFor: { '@type': 'Organization', ...person.employer },
+  homeLocation: { '@type': 'Place', name: person.location },
+  alumniOf: person.education.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  sameAs: person.profiles,
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Markdown version for LLMs and agents" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Ben" />
+    <meta property="profile:last_name" content="Zarras" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+    <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>{title}</title>
+    <meta name="theme-color" content="#ffffff" />
     <!-- Google tag (gtag.js) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DZ66RVKZ9P"></script>
     <script is:inline>
