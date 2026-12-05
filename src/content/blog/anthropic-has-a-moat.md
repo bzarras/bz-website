@@ -5,11 +5,11 @@ pubDate: 2026-12-05
 draft: false
 ---
 
-Every time a powerful new open-weight model drops, I see the same commentary online: "Anthropic has no moat". If anyone can download a model that's nearly as good as Claude and run it for a fraction of the price, surely Anthropic is overvalued.
+Every time a powerful new open-weight model drops, I see the same commentary online: "Anthropic has no moat." If anyone can download a model that's nearly as good as Claude and run it for a fraction of the price, surely Anthropic is overvalued.
 
 It's a reasonable take, but I think it misunderstands where moats come from. If you look at the most successful tech companies of the past few decades, they seldom won because their technology was impossible to copy.
 
-Part of the problem is that the comparison is usually model to model. But Claude isn't just a model. It's a product. Anthropic has turned out to be as good at product as they are at AI research.
+Part of the problem is that the comparison is usually model to model. But Claude isn't just a model. It's a product. Anthropic has turned out to be as good at product as it is at AI research.
 
 ### Moats have never been about the tech
 
@@ -22,7 +22,7 @@ The underlying technology is table stakes. It has to be good enough, and it has 
 
 ### Anthropic is building network effects
 
-Claude isn't just a chat bot anymore. There's Claude Code, Claude Cowork, Claude Design, Claude for Finance, etc. Recently they launched Artifacts for teams to collaborate and share their work. Once a company adopts Claude, it doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects and documents. People start building workflows that assume their coworkers are on Claude.
+Claude isn't just a chatbot anymore. There's Claude Code, Claude Cowork, Claude Design, Claude for Finance, etc. Recently, Anthropic launched Artifacts for teams to collaborate and share their work. Once a company adopts Claude, it doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects and documents. People start building workflows that assume their coworkers are on Claude.
 
 At that point, switching AI providers is a coordination problem across a whole organization. Everyone has to move at once and rebuild the shared things they've made together. The more people at a company use Claude, the more expensive that move gets.
 
