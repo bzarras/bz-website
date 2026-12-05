@@ -28,11 +28,11 @@ At that point, switching AI providers is a coordination problem across a whole o
 
 ### Anthropic is building data lock-in
 
-Claude has the same hold on me that Spotify does, except the history is about my work instead of my music. My Claude desktop app is connected to our GitHub repos, Slack, Datadog, and PagerDuty. When an alert fires, I can ask Claude what's going on, and it can check the incident in PagerDuty, pull the metrics from Datadog, look at recent changes in GitHub, and find the Slack thread where someone already flagged the problem. It also has all of my past conversations to draw on, so I rarely have to explain the background twice.
+Most companies already have a place where their knowledge lives. For some it's Google Drive, and for others it's SharePoint. Years of documents pile up there, and that history is a big part of why companies rarely switch.
 
-That's just one person. Across a company, every team wires Claude into its own tools, and the org's security settings are set up once and apply to everyone.
+Claude is starting to become that place. People across a company use Claude to create artifacts like docs, reports, and dashboards, then share them with coworkers, who edit them with Claude too. Over time, that adds up to a record of the company's knowledge, and it lives inside Claude.
 
-Switching providers means reconnecting every one of those tools, recreating every setting, and starting over with an assistant that has no history with anyone. It's not impossible, just hard, and the whole company has to do it at once. Most companies won't bother, as long as Claude stays good enough.
+People like creating and editing docs this way, and the more they do it, the harder it gets to leave. Moving all of that somewhere else isn't impossible, just hard. Most companies won't bother, as long as Claude stays good enough.
 
 ### The moat is the ecosystem
 
