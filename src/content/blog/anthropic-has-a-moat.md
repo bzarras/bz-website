@@ -32,7 +32,7 @@ Most companies already have a place where their knowledge lives. For some it's G
 
 Claude is starting to become that place. People across a company use Claude to create artifacts like docs, reports, and dashboards, then share them with coworkers, who edit them with Claude too. Over time, that adds up to a record of the company's knowledge, and it lives inside Claude.
 
-People like creating and editing docs this way, and the more they do it, the harder it gets to leave. Moving all of that somewhere else isn't impossible, just hard. Most companies won't bother, as long as Claude stays good enough.
+The more people create and edit docs this way, the harder it gets to leave. Moving everything somewhere else is possible, but most companies won't bother, as long as Claude stays good enough.
 
 ### The moat is the ecosystem
 
