@@ -28,9 +28,9 @@ At that point, switching AI providers is a coordination problem across a whole o
 
 ### Anthropic is building data lock-in
 
-Every week, more company knowledge ends up living inside Claude, in the projects and artifacts teams build there. Claude also remembers past conversations, which makes it more useful to each person over time.
+Every week, more of a company's setup ends up living inside Claude. My Claude desktop app is connected to our GitHub repos, Slack, Datadog, PagerDuty, and more. I have all of my past conversations to draw on, and our org has shared security settings that apply to everyone.
 
-Open-weight models are getting close to Claude on benchmarks, but they're just models. For companies using Claude accross the enterprise, migrating means standing up a whole new platform and migrating all the organizational history that lives accross all of Claude's surfaces. Most companies won't bother, as long as Claude stays good enough.
+If I switched to another AI tool, all of that would start from scratch. It's not impossible, just hard, and it's even harder for a whole company to do at once. Most companies won't bother, as long as Claude stays good enough.
 
 ### The moat is the ecosystem
 
