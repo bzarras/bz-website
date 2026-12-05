@@ -20,13 +20,13 @@ The underlying technology is table stakes. It has to be good enough, and it has 
 
 ### Anthropic is building network effects
 
-Anthropic doesn't just sell a model, it sells an ecosystem: Claude for chat, Claude Code for engineers, and a growing set of tools for teams to share their work with each other. Once a company adopts Claude, it doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects, documents, and artifacts. People start building workflows that assume their coworkers are on Claude too.
+Claude isn't one product anymore. There's the chat app, Claude Code for engineers, and Artifacts for teams to collaborate and share their work. Once a company adopts Claude, it doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects and documents. People start building workflows that assume their coworkers are on Claude too.
 
-At that point, switching AI providers is a coordination problem across a whole organization. Everyone has to move at once, relearn their tools, and rebuild the shared things they've made together. The more people at a company use Claude, the more expensive that move gets, and that's the definition of a network effect.
+At that point, switching AI providers is a coordination problem across a whole organization. Everyone has to move at once and rebuild the shared things they've made together. The more people at a company use Claude, the more expensive that move gets, and that's the definition of a network effect.
 
 ### Anthropic is building data lock-in
 
-The second piece is data. Every week, more enterprise knowledge ends up living inside Claude: artifacts drafted there, projects full of reference material, connections to company systems, and memory of past conversations that makes Claude more useful to each person over time.
+Every week, more company knowledge ends up living inside Claude, in the projects and artifacts teams build there. Claude also remembers past conversations, which makes it more useful to each person over time.
 
 An open-weight model can match Claude on a benchmark, but it can't match a Claude that already knows your company's context. To switch, you'd have to migrate all of that, or accept starting over with an assistant that knows nothing about you. Most companies won't bother, as long as Claude stays good enough.
 
