@@ -28,11 +28,11 @@ At that point, switching AI providers is a coordination problem across a whole o
 
 ### Anthropic is building data lock-in
 
-Most companies already have a place where their knowledge lives. For some it's Google Drive, and for others it's SharePoint. Years of documents pile up there, and that history is a big part of why companies rarely switch.
+Most companies already have a place where their knowledge lives. For some it's Google Drive, and for others it might be Notion. Years of documents pile up there, and that history is a big part of why companies rarely switch.
 
-Claude is starting to become that place. People across a company use Claude to create artifacts like docs, reports, and dashboards, then share them with coworkers, who edit them with Claude too. Over time, that adds up to a record of the company's knowledge, and it lives inside Claude.
+Claude is starting to become that place. People across a company use Claude to create artifacts like docs, slides, and dashboards, then share them with coworkers, who edit them with Claude too. Over time, that adds up to a record of the company's knowledge, and it lives inside Claude.
 
-The more people create and edit docs this way, the harder it gets to leave. Moving everything somewhere else is possible, but most companies won't bother, as long as Claude stays good enough.
+The more people create and edit docs this way, the harder it gets to leave. Moving everything somewhere else is possible, but most companies won't bother as long as Claude stays good enough.
 
 ### The moat is the ecosystem
 
