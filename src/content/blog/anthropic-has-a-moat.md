@@ -22,7 +22,7 @@ The underlying technology is table stakes. It has to be good enough, and it has 
 
 ### Anthropic is building network effects
 
-Claude isn't just a chatbot anymore. There's Claude Code, Claude Cowork, Claude Design, Claude for Finance, etc. Recently, Anthropic launched Artifacts for teams to collaborate and share their work. Once a company adopts Claude, it doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects and documents. People start building workflows that assume their coworkers are on Claude.
+Claude isn't just a chatbot anymore. There's Claude Code, Claude Cowork, Claude Design, Claude for Finance, etc. Recently, Anthropic launched Artifacts for teams to collaborate and share their work. Once a company adopts Claude, usage doesn't stay with a handful of early adopters. Engineers share skills and setups with each other. Teams share projects and documents. People start building workflows that assume their coworkers are on Claude.
 
 At that point, switching AI providers is a coordination problem across a whole organization. Everyone has to move at once and rebuild the shared things they've made together. The more people at a company use Claude, the more expensive that move gets.
 
@@ -34,6 +34,6 @@ Claude is starting to become that place. People across a company use Claude to c
 
 The more people create and edit docs this way, the harder it gets to leave. Moving everything somewhere else is possible, but most companies won't bother as long as Claude stays good enough.
 
-### The moat is the ecosystem
+### The moat is the product
 
-Open models are getting closer to the frontier, and that's great for everyone. I'm not trying to sell Claude here. I'm saying that the idea that Anthropic has no moat misses where moats come from. The model is actually the part that's easiest to copy. The product that Anthropic is building around Claude, with its network effects and data lock-in, is not.
+Open models are getting closer to the frontier, and that's great for everyone. I'm not trying to sell Claude here. My point is that the "no moat" argument misses where moats come from. The model is actually the part that's easiest to copy. The product that Anthropic is building around Claude, with its network effects and data lock-in, is not.
