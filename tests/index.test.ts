@@ -52,8 +52,14 @@ describe('home page', () => {
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="/llms.txt"');
   });
 
-  test('ships no client-side JavaScript bundle', () => {
-    expect(html).not.toMatch(/<script[^>]+type="module"/);
+  test('loads Vercel Web Analytics', () => {
+    expect(html).toContain('<vercel-analytics');
+  });
+
+  test('ships no client-side JavaScript beyond the analytics script', () => {
+    const moduleScripts = [...html.matchAll(/<script[^>]+type="module"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    expect(moduleScripts).toHaveLength(1);
+    expect(moduleScripts[0]).toContain('vercel-analytics');
   });
 });
 

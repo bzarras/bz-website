@@ -1,4 +1,5 @@
 ---
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import { person, siteDescription, siteTitle } from '../site';
 
@@ -92,5 +93,6 @@ const personStructuredData = {
   </head>
   <body>
     <slot />
+    <Analytics />
   </body>
 </html>

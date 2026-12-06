@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {
