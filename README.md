@@ -1,6 +1,6 @@
 # bz-website
 
-Ben Zarras's personal website, built with [Astro](https://astro.build/) and Tailwind CSS, and deployed on [Vercel](https://vercel.com/). Every page is rendered to static HTML at build time, so the site ships no JavaScript of its own (only the Google Analytics tag).
+Ben Zarras's personal website, built with [Astro](https://astro.build/) and Tailwind CSS, and deployed on [Vercel](https://vercel.com/). Every page is rendered to static HTML at build time, so the site ships no JavaScript of its own (only Google Analytics and Vercel Web Analytics).
 
 ## Requirements
 

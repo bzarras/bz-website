@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents working with code in this reposi
 
 ## Overview
 
-Ben Zarras's personal website: an [Astro](https://astro.build/) 7 static site styled with Tailwind CSS v4. Pages are rendered to HTML at build time (`output: 'static'`), and no client-side JavaScript is shipped apart from the Google Analytics tag. It is deployed on Vercel (settings in `vercel.json`; Node version from `engines` in `package.json` and `.nvmrc`). It has a blog at `/blog/`.
+Ben Zarras's personal website: an [Astro](https://astro.build/) 7 static site styled with Tailwind CSS v4. Pages are rendered to HTML at build time (`output: 'static'`), and no client-side JavaScript is shipped apart from analytics: the Google Analytics tag and Vercel Web Analytics. It is deployed on Vercel (settings in `vercel.json`; Node version from `engines` in `package.json` and `.nvmrc`). It has a blog at `/blog/`.
 
 ## Commands
 
@@ -28,7 +28,7 @@ The setup forces `NODE_ENV=production`: Vitest sets it to `test`, which would ma
   - `blogPosts`: Markdown files in `src/content/blog/` (or `BLOG_POSTS_DIR`, used only by tests), with frontmatter `{ title, description, pubDate, updatedDate?, draft? }`. The file name is the post's URL slug.
 - `src/pages/index.astro` loads the sections, sorts them by `order`, and renders each inside a `Section`. The section with `showRecentPosts: true` (`02-blog.md`, titled "Blog") also lists the five newest posts through `src/components/RecentPosts.astro`, and is left out entirely while there are no posts.
 - `src/components/Section.astro` is one row: the title (an `<h2>`) in a left column and the rendered Markdown beside it. The columns stack below the `md` breakpoint (768px) and sit side by side at `md` and up, with a fixed 256px title column, a 768px max-width body, and an emerald divider (top border when stacked, right border side by side).
-- `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata (title, description, canonical URL, Open Graph/Twitter tags, schema.org `Person` JSON-LD), favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it) and the global stylesheet. New pages should use it.
+- `src/layouts/BaseLayout.astro` is the HTML shell: `<head>` metadata (title, description, canonical URL, Open Graph/Twitter tags, schema.org `Person` JSON-LD), favicon/manifest links, the Google Analytics snippet (kept `is:inline` so Astro doesn't bundle it), Vercel Web Analytics (the `<Analytics />` component from `@vercel/analytics`, at the end of `<body>`; Astro bundles its small script) and the global stylesheet. New pages should use it.
 
 - The blog:
   - `src/lib/blog.ts` has the shared post helpers. `getVisiblePosts()` returns posts newest first, with drafts included only in `astro dev`. Every page, feed and listing must use it so drafts never reach production.
