@@ -11,8 +11,7 @@ const homePageSections = defineCollection({
   }),
 });
 
-// Tests point BLOG_POSTS_DIR at fixture posts so the blog pages can be checked
-// before any real post exists.
+// Tests point BLOG_POSTS_DIR at fixture posts so they don't depend on the real ones.
 const blogPosts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: process.env.BLOG_POSTS_DIR ?? './src/content/blog' }),
   schema: z.object({

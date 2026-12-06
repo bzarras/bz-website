@@ -16,8 +16,10 @@ Ben Zarras's personal website: an [Astro](https://astro.build/) 7 static site st
 
 Tests live in `tests/`. `tests/build.ts` is a Vitest global setup that runs real production Astro builds, and the tests assert on the generated files. That way they check exactly what gets deployed, without depending on Astro's experimental Container API. There are two builds:
 
-- `node_modules/.cache/test-dist/`: the site's real content.
-- `node_modules/.cache/test-dist-with-posts/`: the same site with `BLOG_POSTS_DIR` pointed at generated fixture posts (22 published and one draft), so the blog can be tested whether or not real posts exist.
+- `node_modules/.cache/test-dist/`: the site with `BLOG_POSTS_DIR` pointed at an empty directory, so it has no blog pages or Blog section.
+- `node_modules/.cache/test-dist-with-posts/`: the same site with `BLOG_POSTS_DIR` pointed at generated fixture posts (22 published and one draft).
+
+Neither build reads the real posts in `src/content/blog/`, so writing a post never changes what the tests see.
 
 The setup forces `NODE_ENV=production`: Vitest sets it to `test`, which would make Astro build in development mode and include drafts.
 

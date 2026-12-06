@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cacheDir = join(root, 'node_modules/.cache');
 
-// The tests check the real static output, exactly as Vercel will serve it.
+// The tests check the real static output, exactly as Vercel will serve it. Both builds read
+// fixture posts instead of src/content/blog/, so the results don't change as real posts are written.
 export const outDir = join(cacheDir, 'test-dist');
-// A second build swaps in generated fixture posts, since the real blog may have none.
+const emptyPostsDir = join(cacheDir, 'test-blog-posts-empty');
 export const withPostsOutDir = join(cacheDir, 'test-dist-with-posts');
 const fixturePostsDir = join(cacheDir, 'test-blog-posts');
 
@@ -35,6 +36,11 @@ const answer: number = 42;
 function fixturePost(frontmatter: Record<string, string | boolean>, body = 'Body text.') {
   const yaml = Object.entries(frontmatter).map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
   return `---\n${yaml.join('\n')}\n---\n\n${body}\n`;
+}
+
+async function makeEmptyPostsDir() {
+  await rm(emptyPostsDir, { recursive: true, force: true });
+  await mkdir(emptyPostsDir, { recursive: true });
 }
 
 async function writeFixturePosts() {
@@ -67,19 +73,20 @@ async function writeFixturePosts() {
 
 // Vitest sets NODE_ENV=test, which would make Astro treat these builds as development
 // builds (and show drafts). Build exactly as `astro build` does in production.
-const buildForProduction = (buildOutDir: string) => {
+async function buildForProduction(buildOutDir: string, postsDir: string) {
   process.env.NODE_ENV = 'production';
-  return build({ root, outDir: buildOutDir, mode: 'production', logLevel: 'error' });
-};
-
-export default async function setup() {
-  await buildForProduction(outDir);
-
-  await writeFixturePosts();
-  process.env.BLOG_POSTS_DIR = fixturePostsDir;
+  process.env.BLOG_POSTS_DIR = postsDir;
   try {
-    await buildForProduction(withPostsOutDir);
+    await build({ root, outDir: buildOutDir, mode: 'production', logLevel: 'error' });
   } finally {
     delete process.env.BLOG_POSTS_DIR;
   }
+}
+
+export default async function setup() {
+  await makeEmptyPostsDir();
+  await buildForProduction(outDir, emptyPostsDir);
+
+  await writeFixturePosts();
+  await buildForProduction(withPostsOutDir, fixturePostsDir);
 }
