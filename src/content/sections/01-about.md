@@ -6,7 +6,7 @@ order: 1
 Hey! I'm Ben Zarras, a Brooklyn-based software engineer and entrepreneur with over a decade of experience
 in startups and large tech companies. I am currently a Senior Software Engineer at [ModernFi](https://modernfi.com).
 
-Previously I was Co-Founder & CTO of [Connectome](https://connectome.care) (now called *Nawa*), an
+Previously I was Co-Founder & CTO of [Connectome](https://www.nawahealth.co/) (now called *Nawa*), an
 early-stage startup building AI-enabled tools for autoimmune patients and their providers.
 Before that, I was a Lead Software Engineer at [SeatGeek](https://seatgeek.com/), where I
 worked on fraud prevention and AI pricing systems.
